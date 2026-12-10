@@ -1,0 +1,43 @@
+clc;
+clear all;
+close all;
+
+x = [1, 2, 3, 4, 5];
+h = [1, 2, 3];
+N = length(x);
+M = length(h);
+L = N + M - 1;
+y = zeros(1, L);
+
+for n = 1:L
+    for k = 1:N
+        if (n - k + 1 > 0) && (n - k + 1 <= M)
+            y(n) = y(n) + x(k) * h(n - k + 1);
+        end
+    end
+end
+
+disp('first sequence x(n)');
+disp(x);
+disp('second sequence h(n)');
+disp(h);
+disp('output sequence y(n)');
+disp(y);
+
+subplot(3,1,1);
+stem(0:N-1, x);
+xlabel('time');
+ylabel('amplitude');
+title('x(n)');
+
+subplot(3,1,2);
+stem(0:M-1, h);
+xlabel('time');
+ylabel('amplitude');
+title('h(n)');
+
+subplot(3,1,3);
+stem(0:L-1, y, 'r');
+xlabel('time');
+ylabel('amplitude');
+title('y(n)=x(n)*h(n)');
