@@ -1,0 +1,32 @@
+clc;
+close all;
+clear all;
+
+disp('Verification of DFT Circular Time Shift property: DFT{x((n-m))N} = WN^(mk)X(k)');
+m = input('Enter the value of m = ');
+N = input('Enter the value of N = ');
+xn = input('Enter the input sequence x(n) = ');
+
+n = 0:1:N-1;
+k = 0:1:N-1;
+f = circshift(xn, [0, m]);
+disp('f');
+disp(f);
+
+LHS = fft(f, N);
+disp('LHS = DFT{x((n-m))N}');
+disp(LHS);
+
+WN = exp(-1j * 2 * pi / N);
+mk = m * k;
+WNmk = WN .^ mk;
+Xk = fft(xn, N);
+RHS = WNmk .* Xk;
+disp('RHS = WN^(mk)X(k)');
+disp(RHS);
+
+if (round(RHS, 4) == round(LHS, 4))
+    disp('LHS=RHS. Hence DFT{x((n-m))N} = WN^(mk)X(k)');
+else
+    disp('LHS!=RHS. DFT{x((n-m))N} != WN^(mk)X(k)');
+end
