@@ -1,0 +1,30 @@
+clc;
+close all;
+clear all;
+
+disp('Verification of DFT Circular Frequency Shift property: DFT{WN^(-ln)x(n)} = X((k-l))N');
+l = input('Enter the value of l = ');
+N = input('Enter the value of N = ');
+xn = input('Enter the input sequence x(n) = ');
+
+n = 0:1:N-1;
+k = 0:1:N-1;
+WN = exp(-1j * 2 * pi / N);
+ln = l * n;
+WNln = WN .^ (-ln);
+z = WNln .* xn;
+
+LHS = fft(z, N);
+disp('LHS = DFT{WN^(-ln)x(n)}');
+disp(LHS);
+
+z1 = fft(xn, N);
+RHS = circshift(z1, [0, l]);
+disp('RHS = X((k-l))N');
+disp(RHS);
+
+if (round(LHS, 4) == round(RHS, 4))
+    disp('LHS=RHS. Hence DFT{WN^(-ln)x(n)} = X((k-l))N');
+else
+    disp('LHS!=RHS. Hence DFT{WN^(-ln)x(n)} != X((k-l))N');
+end
