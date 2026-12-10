@@ -1,0 +1,18 @@
+clc;
+clear all;
+close all;
+
+n = 0:10;
+x = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+subplot(2,1,1);
+stem(n, x);
+xlabel('time');
+ylabel('amplitude');
+title('x(n)');
+
+m = -n;
+subplot(2,1,2);
+stem(m, x);
+xlabel('time');
+ylabel('amplitude');
+title('folded signal x(-n)');
