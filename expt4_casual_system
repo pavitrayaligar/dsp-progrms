@@ -1,0 +1,28 @@
+clc;
+clear all;
+close all;
+
+b = [1];
+a = [1, -0.9];
+disp('the transfer function H(z) is = ');
+H = tf(b, a, -1);
+disp(H);
+
+figure;
+zplane(b, a);
+title('pole zero plot');
+
+figure;
+freqz(b, a);
+title('magnitude and phase response');
+
+n = 0:20;
+x = (n == 0);
+h = filter(b, a, x);
+disp(h);
+
+figure;
+stem(n, h);
+xlabel('time');
+ylabel('amplitude');
+title('impulse response h(n)');
